@@ -325,7 +325,9 @@ static void can_rx_task(void *pvParameters)
 					{
 						xQueueSend( xmsg_ble_tx_queue, ( void * ) &ucTCP_TX_Buffer, pdMS_TO_TICKS(0) );
 					}
-					else if(project_hardware_rev == WICAN_USB_V100)
+					// USB carries every frame, also while a BLE client is connected,
+					// so a hardwired Pulse and a phone can read the bus together.
+					if(project_hardware_rev == WICAN_USB_V100)
 					{
 						if(!config_server_mqtt_en_config())
 						{
